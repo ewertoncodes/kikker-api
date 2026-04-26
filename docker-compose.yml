@@ -19,9 +19,6 @@ services:
       - "3000:3000"
     depends_on:
       - db
-    environment:
-      DATABASE_URL: postgres://postgres:password@db:5432/kikker_api_development
-      RAILS_ENV: development
 
 volumes:
   postgres_data:
