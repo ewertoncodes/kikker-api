@@ -7,7 +7,7 @@ RSpec.describe TopPostsQuery do
       best_post = create(:post, title: 'Best Post')
       good_post = create(:post, title: 'Good Post')
       bad_post = create(:post, title: 'Bad Post')
-      
+
       create(:rating, post: best_post, value: 5)
       create(:rating, post: best_post, value: 5)
       create(:rating, post: good_post, value: 3)
