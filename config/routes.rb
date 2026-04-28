@@ -11,6 +11,9 @@ Rails.application.routes.draw do
 
     resources :posts, only: [:index, :create] do
       resources :ratings, only: [:create], controller: "ratings"
+      collection do
+        get :top
+      end
     end
   end
 end
