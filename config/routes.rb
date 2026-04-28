@@ -13,6 +13,7 @@ Rails.application.routes.draw do
       resources :ratings, only: [:create], controller: "ratings"
       collection do
         get :top
+        get :ips_by_authors
       end
     end
   end

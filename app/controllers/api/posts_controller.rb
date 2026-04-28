@@ -16,6 +16,10 @@ module Api
       render json: posts.as_json(only: [:id, :title, :body])
     end
 
+    def ips_by_authors
+      render json: IpsByAuthorsQuery.new.call
+    end
+
     private
     
     def post_params

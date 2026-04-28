@@ -37,4 +37,23 @@ RSpec.describe "Posts", type: :request do
       end
     end
   end
+
+  describe "GET /api/posts/ips_by_authors" do
+    context "when there are posts from different authors" do
+      it "returns IPs with their authors" do
+        user1 = create(:user, login: "john")
+        user2 = create(:user, login: "jane")
+        
+        create(:post, user: user1, ip: "192.168.1.1")
+        create(:post, user: user2, ip: "192.168.1.1")
+
+        get "/api/posts/ips_by_authors"
+
+        expect(response).to have_http_status(:success)
+        json = JSON.parse(response.body)
+        expect(json.first["ip"]).to eq("192.168.1.1")
+        expect(json.first["authors"]).to contain_exactly("jane", "john")
+      end
+    end
+  end
 end
