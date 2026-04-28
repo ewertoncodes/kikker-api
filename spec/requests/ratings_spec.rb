@@ -1,10 +1,12 @@
+# spec/requests/ratings_spec.rb
 require 'rails_helper'
 
 RSpec.describe "Ratings", type: :request do
   describe "POST /api/posts/:post_id/ratings" do
+    let(:user) { create(:user) }
+    let(:post_record) { create(:post) }
+
     context "with valid parameters" do
-      let!(:user) { User.create!(login: "rater_user") }
-      let!(:post_record) { Post.create!(title: "Test Post", body: "Test Body", ip: "127.0.0.1", user: User.create!(login: "post_author")) }
       let(:valid_attributes) { { rating: { value: 5, user_id: user.id } } }
 
       it "creates a new Rating" do
@@ -13,10 +15,29 @@ RSpec.describe "Ratings", type: :request do
         }.to change(Rating, :count).by(1)
       end
 
-      it "renders a JSON response with the new rating" do
+      it "returns rating and average rating" do
         post "/api/posts/#{post_record.id}/ratings", params: valid_attributes, as: :json
+
         expect(response).to have_http_status(:created)
-        expect(response.content_type).to match(a_string_including("application/json"))
+        json = JSON.parse(response.body)
+        expect(json["rating"]["value"]).to eq(5)
+        expect(json["average_rating"].to_f).to eq(5.0)
+      end
+    end
+
+    context "when user already rated the post" do
+      before do
+        create(:rating, post: post_record, user: user, value: 3)
+      end
+
+      it "does not allow duplicate rating" do
+        expect {
+          post "/api/posts/#{post_record.id}/ratings", 
+               params: { rating: { value: 5, user_id: user.id } }, 
+               as: :json
+        }.not_to change(Rating, :count)
+
+        expect(response).to have_http_status(:unprocessable_entity)
       end
     end
   end
