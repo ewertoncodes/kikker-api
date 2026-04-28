@@ -1,0 +1,18 @@
+module Api
+  class PostsController < ApplicationController
+    def create
+      user = User.find_or_create_by(login: params[:post][:login])
+      post = user.posts.create(post_params)
+
+      if post.persisted?
+        render json: { post: post, user: user }, status: :created
+      else
+        render json: { errors: post.errors.full_messages }, status: :unprocessable_entity
+      end
+    end
+
+    def post_params
+      params.require(:post).permit(:title, :body, :ip)
+    end
+  end
+end
