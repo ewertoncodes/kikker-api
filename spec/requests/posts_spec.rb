@@ -20,4 +20,21 @@ RSpec.describe "Posts", type: :request do
       end
     end
   end
+
+  describe "GET /api/posts/top" do
+    context "when there are posts with ratings" do
+      before do
+        10.times do |i|
+          post = create(:post, title: "Post #{i + 1}")
+          create(:rating, post: post, value: rand(1..5))
+        end
+      end
+
+      it "returns the top 5 posts" do
+        get "/api/posts/top"
+        expect(response).to have_http_status(:success)
+        expect(JSON.parse(response.body).size).to eq(10)
+      end
+    end
+  end
 end

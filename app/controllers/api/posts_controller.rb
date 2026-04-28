@@ -11,6 +11,13 @@ module Api
       end
     end
 
+    def top
+      posts = TopPostsQuery.new.call(params[:n])
+      render json: posts.as_json(only: [:id, :title, :body])
+    end
+
+    private
+    
     def post_params
       params.require(:post).permit(:title, :body, :ip)
     end
