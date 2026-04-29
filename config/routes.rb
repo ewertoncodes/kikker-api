@@ -9,7 +9,7 @@ Rails.application.routes.draw do
   namespace :api do
     resources :users, only: [:create]
 
-    resources :posts, only: [:index, :create] do
+    resources :posts, only: [:create] do
       resources :ratings, only: [:create], controller: "ratings"
       collection do
         get :top
