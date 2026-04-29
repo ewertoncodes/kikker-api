@@ -77,18 +77,6 @@ docker-compose exec web rails db:migrate
 
 ## 📡 API Endpoints
 
-### Health Check
-
-```
-GET /up
-```
-
-```bash
-curl http://localhost:3000/up
-```
-
----
-
 ### Users
 
 #### `POST /api/users` — Create a user
@@ -141,14 +129,6 @@ curl -X POST http://localhost:3000/api/posts \
     "login": "john123"
   }
 }
-```
-
----
-
-#### `GET /api/posts` — List all posts
-
-```bash
-curl http://localhost:3000/api/posts
 ```
 
 ---
@@ -227,8 +207,6 @@ curl -X POST http://localhost:3000/api/posts/1/ratings \
 ## 🗺 Routes Summary
 
 ```
-GET    /up                              # Health check
-
 POST   /api/users                       # Create user
 
 POST   /api/posts                       # Create post
