@@ -6,9 +6,9 @@ services:
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: password
+    command: postgres -c max_connections=500
     ports:
       - "5432:5432"
-
   web:
     build: .
     command: bash -c "bundle check || bundle install && bin/rails db:migrate && rm -f tmp/pids/server.pid && rails server -b 0.0.0.0"
