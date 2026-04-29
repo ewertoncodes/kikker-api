@@ -5,9 +5,9 @@ module Api
       rating = post.ratings.build(rating_params)
 
       if rating.save
-        render json: { 
-          rating: rating, 
-          average_rating: post.reload.average_rating 
+        render json: {
+          rating: rating,
+          average_rating: post.reload.average_rating
         }, status: :created
       else
         render json: { errors: rating.errors.full_messages }, status: :unprocessable_entity

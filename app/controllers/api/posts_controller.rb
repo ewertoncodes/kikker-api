@@ -21,7 +21,7 @@ module Api
     end
 
     private
-    
+
     def post_params
       params.require(:post).permit(:title, :body, :ip)
     end

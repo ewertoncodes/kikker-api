@@ -43,7 +43,7 @@ RSpec.describe "Posts", type: :request do
       it "returns IPs with their authors" do
         user1 = create(:user, login: "john")
         user2 = create(:user, login: "jane")
-        
+
         create(:post, user: user1, ip: "192.168.1.1")
         create(:post, user: user2, ip: "192.168.1.1")
 

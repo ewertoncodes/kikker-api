@@ -32,8 +32,8 @@ RSpec.describe "Ratings", type: :request do
 
       it "does not allow duplicate rating" do
         expect {
-          post "/api/posts/#{post_record.id}/ratings", 
-               params: { rating: { value: 5, user_id: user.id } }, 
+          post "/api/posts/#{post_record.id}/ratings",
+               params: { rating: { value: 5, user_id: user.id } },
                as: :json
         }.not_to change(Rating, :count)
 
